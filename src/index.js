@@ -41,6 +41,7 @@ export * from './BMCollectionView/BMCollectionViewTileLayout'
 export * from './BMCollectionView/BMCollectionView'
 
 export * from './BMViewLayoutEditor/BMLayoutEditor'
-export {BMLayoutEditorSettingsTab, BMLayoutEditorSettingsSection, BMLayoutEditorSettingKind, BMLayoutEditorSetting, BMLayoutEditorEnumSetting} from './BMViewLayoutEditor/BMLayoutEditorSettings'
+export {BMLayoutEditorSettingsView} from './BMViewLayoutEditor/BMLayoutEditorSettings'
+export {BMLayoutEditorSettingsTab, BMLayoutEditorSettingsSection, BMLayoutEditorSettingKind, BMLayoutEditorSetting, BMLayoutEditorEnumSetting} from './BMViewLayoutEditor/BMLayoutEditorSettingsPanel'
 export * from './BMViewLayoutEditor/BMLayoutEditorSettingCells'
 export * from './BMViewLayoutEditor/BMLayoutEditorSettingsComplexCells'

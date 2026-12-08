@@ -1,7 +1,8 @@
 // @ts-check
 import {YES, NO, BMExtend} from '../Core/BMCoreUI'
 import { __BMVelocityAnimate} from '../Core/BMAnimationContext'
-import { _BMLayoutEditorCollectionSettingsPanel, _BMLayoutEditorSettingsPanel, _BMURLOfImageAtPath} from './BMLayoutEditorSettings'
+import { _BMLayoutEditorCollectionSettingsPanel, _BMLayoutEditorSettingsPanel } from './BMLayoutEditorSettingsPanel';
+import { _BMURLOfImageAtPath} from './BMLayoutEditorSettings'
 import { BMEqualSpacingLayoutConstraint, BMLayoutConstraintKind, BMLayoutAttribute, BMEqualAttributeLayoutConstraint } from '../BMView/BMLayoutConstraint_v2.5';
 
 // @type _BMLayoutEditorViewGroupSettingsPanel
@@ -138,7 +139,7 @@ _BMLayoutEditorViewGroupSettingsPanel.prototype = BMExtend(Object.create(_BMLayo
             if (event.shiftKey) {
                 constraint.constituentConstraints.forEach(constraint => {
                     constraint._install();
-                    this.layoutEditor.addConstraint(constraint)
+                    this.layoutEditor.addConstraint(constraint);
                 });
             }
             else {
@@ -184,7 +185,7 @@ _BMLayoutEditorViewGroupSettingsPanel.prototype = BMExtend(Object.create(_BMLayo
             if (event.shiftKey) {
                 constraint.constituentConstraints.forEach(constraint => {
                     constraint._install();
-                    this.layoutEditor.addConstraint(constraint)
+                    this.layoutEditor.addConstraint(constraint);
                 });
             }
             else {
@@ -201,7 +202,7 @@ _BMLayoutEditorViewGroupSettingsPanel.prototype = BMExtend(Object.create(_BMLayo
             if (event.shiftKey) {
                 constraint.constituentConstraints.forEach(constraint => {
                     constraint._install();
-                    this.layoutEditor.addConstraint(constraint)
+                    this.layoutEditor.addConstraint(constraint);
                 });
             }
             else {
@@ -242,7 +243,7 @@ _BMLayoutEditorViewGroupSettingsPanel.prototype = BMExtend(Object.create(_BMLayo
             if (event.shiftKey) {
                 constraint.constituentConstraints(constraint => {
                     constraint._install();
-                    this.layoutEditor.addConstraint(constraint)
+                    this.layoutEditor.addConstraint(constraint);
                 });
             }
             else {
@@ -259,7 +260,7 @@ _BMLayoutEditorViewGroupSettingsPanel.prototype = BMExtend(Object.create(_BMLayo
             if (event.shiftKey) {
                 constraint.constituentConstraints(constraint => {
                     constraint._install();
-                    this.layoutEditor.addConstraint(constraint)
+                    this.layoutEditor.addConstraint(constraint);
                 });
             }
             else {

@@ -170,7 +170,7 @@ BMLayoutEditorSettingsTitleView.prototype = BMExtend(Object.create(BMView.protot
         }
         else {
             // TODO check if a variation already exists for this size class; ideally filter the menu
-            this.rootView.layoutEditor._showSizeClassMenuAtPoint(BMPointMake(event.clientX, event.clientY), {kind: BMMenuKind.Menu, action: sizeClass => {
+            this.rootView.layoutSettingsDelegate.layoutSettingsShowVariationsMenuAtPoint(this.rootView.settingsView, BMPointMake(event.clientX, event.clientY), {kind: BMMenuKind.Menu, action: sizeClass => {
                 // Skip adding a new variation for a size class when it has already been defined
                 if (this.setting.target._variations && this.setting.target._variations[sizeClass] && this.setting.property in this.setting.target._variations[sizeClass]) return;
 
@@ -320,11 +320,20 @@ BMLayoutEditorSettingsCell.prototype = BMExtend(Object.create(BMCollectionViewCe
      * This property is typically not available during construction, but will
      * become available after this cell has been bound to a setting.
      */
-    get layoutEditor() { // <BMLayoutEditor, nullable>
+    get layoutEditor() { // <BMLayoutEditor or BMLayoutEditorSettingsViewDelegate, nullable>
         const tab = this.tab;
         if (tab) {
             return tab.layoutEditor;
         }
+    },
+
+    /**
+     * The layout settings delegate displaying this cell.
+     * This property is typically not available during construction, but will
+     * become available after this cell has been bound to a setting.
+     */
+    get layoutSettingsDelegate() { // <BMLayoutEditorSettingsViewDelegate, nullable>
+        return this.layoutEditor;
     },
 
     /**
@@ -543,8 +552,9 @@ BMLayoutEditorSettingsDeactivateConstraintsCell.prototype = BMExtend(Object.crea
                             constraint.remove();
                         }
                         else {
-                            if (this.layoutEditor._activeSizeClass) {
-                                constraint.setIsActive(NO, {forSizeClass: this.layoutEditor._activeSizeClass});
+                            const activeSizeClass = this.layoutSettingsDelegate.layoutSettingsActiveSizeClass(this.settingsView);
+                            if (activeSizeClass) {
+                                constraint.setIsActive(NO, {forSizeClass: activeSizeClass});
                             }
                             else {
                                 constraint.isActive = NO;

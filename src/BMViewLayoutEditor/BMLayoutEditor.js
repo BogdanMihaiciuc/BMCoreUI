@@ -38,7 +38,7 @@ const BM_LAYOUT_EDITOR_AUTO_CONSTRAINT_SPACING = 64;
 // The height to use for the toolbar
 const _BMLayoutEditorToolbarHeight = 32;
 
-// @type BMLayoutEditor extends BMWindow
+// @type BMLayoutEditor extends BMWindow implements BMLayoutEditorSettingsViewDelegate
 
 /**
  * The layout editor is a popup window that helps users edit the constraints for that
@@ -5802,7 +5802,41 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
 			if (args && args.completionHandler) args.completionHandler();
 		}
 	},
+
+	// #region Settings delegate
+
+	// @override - BMLayoutEditorSettingsViewDelegate
+    layoutSettingsActiveSizeClass(settings) {
+        return this._activeSizeClass;
+    },
+    
+	// @override - BMLayoutEditorSettingsViewDelegate
+    layoutSettingsShowVariationsMenuAtPoint(settings, point, {kind, action}) {
+        return this._showSizeClassMenuAtPoint(point, {kind, action});
+    },
+    
+	// @override - BMLayoutEditorSettingsViewDelegate
+    layoutSettingsSelectView(settings, view) {
+        return this.selectView(view);
+    },
+    
+	// @override - BMLayoutEditorSettingsViewDelegate
+    layoutSettingsSelectConstraint(settings, constraint, {withReferenceView}) {
+        return this.selectConstraint(constraint, {withReferenceView});
+    },
+    
+	// @override - BMLayoutEditorSettingsViewDelegate
+    layoutSettingsCellClasses(settings) {
+        return this._settingCellClasses;
+    },
+    
+	// @override - BMLayoutEditorSettingsViewDelegate
+    layoutSettingsSetValue(settings, value, {forSetting}) {
+        return this.setValue(value, {forSetting});
+    },
 	
+	
+	// #endregion
 
 });
 

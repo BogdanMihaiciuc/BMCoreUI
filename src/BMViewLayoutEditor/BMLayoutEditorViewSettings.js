@@ -2,7 +2,8 @@
 import {YES, NO, BMExtend} from '../Core/BMCoreUI'
 import {__BMVelocityAnimate} from '../Core/BMAnimationContext'
 import {BMMenuItem} from '../BMView/BMMenu'
-import { _BMLayoutEditorCollectionSettingsPanel, BMLayoutEditorSettingsTab, _BMLayoutEditorSettingsPanel, _BMURLOfImageAtPath, BMLayoutEditorSettingKind, BMLayoutEditorSettingsSection, BMLayoutEditorSetting, BMLayoutEditorEnumSetting } from './BMLayoutEditorSettings'
+import {_BMURLOfImageAtPath} from './BMLayoutEditorSettings';
+import { _BMLayoutEditorCollectionSettingsPanel, BMLayoutEditorSettingsTab, _BMLayoutEditorSettingsPanel, BMLayoutEditorSettingKind, BMLayoutEditorSettingsSection, BMLayoutEditorSetting, BMLayoutEditorEnumSetting } from './BMLayoutEditorSettingsPanel'
 
 // @type _BMLayoutEditorViewSettingsPanel
 

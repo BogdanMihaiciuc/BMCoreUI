@@ -192,7 +192,7 @@ BMLayoutEditorSettingsSizeCell.prototype = BMExtend(Object.create(BMLayoutEditor
             size = BMSizeMake();
         }
 
-        this.layoutEditor.setValue(size, {forSetting: setting});
+        this.layoutSettingsDelegate.layoutSettingsSetValue(this.settingsView, size, {forSetting: setting});
     }
 
 
@@ -422,7 +422,7 @@ BMLayoutEditorSettingsSizeCell.prototype = BMExtend(Object.create(BMLayoutEditor
              inset = BMInsetMake();
          }
  
-         this.layoutEditor.setValue(inset, {forSetting: setting});
+         this.layoutSettingsDelegate.layoutSettingsSetValue(this.settingsView, inset, {forSetting: setting});
      }
  
  
