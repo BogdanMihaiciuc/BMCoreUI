@@ -22,6 +22,18 @@ The `keyPressedWithEvent(_)` method can now optionally return `YES` to indicate 
 
 A new `performDragWithEvent(_, {delegate, touchIdentifier})` method can now be invoked on a view to initiate a drag session.
 
+## BMLayoutEditor
+
+Resolved an import order issue that caused this class to crash when imported from a module.
+
+This class and its related classes no longer require the material icons font to be loaded in the document.
+
+Resolves an issue where removing a variation for a setting sometimes kept broke the settings layout until another view or constraint was selected.
+
+## BMLayoutEditorSettingsView
+
+This class is now publicly exported. The previous `_BMLayoutEditorSettingsView` symbol continues to exist in the global build as an alias.
+
 ## BMWindow
 
 Updates the appearance of minimized windows so that now they include a thumbnail preview of the minimized window. Minimized windows also disappear after a short period, but can be brought back up by moving the mouse cursor towards the bottom edge of the browser window.
