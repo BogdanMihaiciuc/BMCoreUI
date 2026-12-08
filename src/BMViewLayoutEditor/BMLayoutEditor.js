@@ -20,6 +20,14 @@ import { BMTextField } from '../BMView/BMTextField'
 import {BMLayoutEditorVariableCell, BMLayoutEditorEmptyVariablesCell, BMLayoutEditorVariablesDataSet} from './BMLayoutEditorVariablesController'
 import { BMKeyboardShortcut, BMKeyboardShortcutModifier } from '../BMWindow/BMKeyboardShortcut'
 
+const BMLayoutEditorIconAttributes = 'viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align: middle; pointer-events: none;"';
+const BMLayoutEditorCloseIcon = `<svg ${BMLayoutEditorIconAttributes}><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>`;
+const BMLayoutEditorDehazeIcon = `<svg ${BMLayoutEditorIconAttributes}><path d="M2 15.5v2h20v-2H2zm0-5v2h20v-2H2zm0-5v2h20v-2H2z"/></svg>`;
+const BMLayoutEditorLayersIcon = `<svg ${BMLayoutEditorIconAttributes}><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg>`;
+const BMLayoutEditorFirstPageIcon = `<svg ${BMLayoutEditorIconAttributes}><path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg>`;
+const BMLayoutEditorCenterFocusStrongIcon = `<svg ${BMLayoutEditorIconAttributes}><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-7 7H3v4c0 1.1.9 2 2 2h4v-2H5v-4zM5 5h4V3H5c-1.1 0-2 .9-2 2v4h2V5zm14-2h-4v2h4v4h2V5c0-1.1-.9-2-2-2zm0 16h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4z"/></svg>`;
+const BMLayoutEditorToggleOnIcon = `<svg ${BMLayoutEditorIconAttributes}><path d="M17 7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h10c2.76 0 5-2.24 5-5s-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>`;
+const BMLayoutEditorLastPageIcon = `<svg ${BMLayoutEditorIconAttributes}><path d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg>`;
 
 var _BMWindowAnimationDurationDefault = 400;
 var _BMWindowAnimationEasingDefault = 'easeInOutQuart';
@@ -216,7 +224,7 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
 
             const closeButton = document.createElement('div');
             closeButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton BMLayoutEditorCloseButton BMLayoutEditorFullscreen BMLayoutEditorDetailsCloseButton';
-            closeButton.innerHTML = '<i class="material-icons">&#xE5CD;</i>';
+            closeButton.innerHTML = BMLayoutEditorCloseIcon;
     
             closeButton.style.opacity = '1';
             closeButton.style.pointerEvents = 'all';
@@ -237,7 +245,7 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
         if (!this._useSettingsView) {
             let closeButton = document.createElement('div');
             closeButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton BMLayoutEditorCloseButton BMLayoutEditorFullscreen';
-            closeButton.innerHTML = '<i class="material-icons">&#xE5CD;</i>';
+            closeButton.innerHTML = BMLayoutEditorCloseIcon;
 
             closeButton.style.opacity = 1;
             closeButton.style.pointerEvents = 'all';
@@ -308,7 +316,7 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
 
             const closeButton = document.createElement('div');
             closeButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton BMLayoutEditorCloseButton BMLayoutEditorFullscreen BMLayoutEditorDetailsCloseButton';
-            closeButton.innerHTML = '<i class="material-icons">&#xE5CD;</i>';
+            closeButton.innerHTML = BMLayoutEditorCloseIcon;
     
             closeButton.style.opacity = '1';
             closeButton.style.pointerEvents = 'all';
@@ -440,8 +448,8 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
 
         // Also add a resize drag handle that can be used to resize the view's frame
         const dragHandle = document.createElement('div');
-        dragHandle.className = 'material-icons BMWindowDragHandle BMLayoutEditorViewDragHandle';
-        dragHandle.innerText = 'dehaze';
+        dragHandle.className = 'BMWindowDragHandle BMLayoutEditorViewDragHandle';
+        dragHandle.innerHTML = BMLayoutEditorDehazeIcon;
         dragHandle.style.cursor = 'nwse-resize';
 
         selector.appendChild(dragHandle);
@@ -867,7 +875,7 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
         if (this._useSettingsView) {
             const closeButton = document.createElement('div');
             closeButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton';
-            closeButton.innerHTML = '<i class="material-icons">&#xE5CD;</i>';
+            closeButton.innerHTML = BMLayoutEditorCloseIcon;
             closeButton.style.opacity = '1';
 
             closeButton.addEventListener('click', event => this.dismissAnimated(YES, {toNode: this._returnNode}));
@@ -878,7 +886,7 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
         const fullscreenButton = document.createElement('div');
         fullscreenButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton';
         fullscreenButton.style.transition = 'margin-left .3s ease';
-        fullscreenButton.innerHTML = `<i class="material-icons" style="pointer-events: none;">${this._useSettingsView ? 'layers' : '&#xE5DC;'}</i>`;
+        fullscreenButton.innerHTML = this._useSettingsView ? BMLayoutEditorLayersIcon : BMLayoutEditorFirstPageIcon;
         this._fullScreenButton = fullscreenButton;
 
         fullscreenButton.style.opacity = '1';
@@ -1090,7 +1098,7 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
 
         const zoomResetButton = document.createElement('div');
         zoomResetButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton';
-        zoomResetButton.innerHTML = `<i class="material-icons" style="pointer-events: none;">center_focus_strong</i>`;
+        zoomResetButton.innerHTML = BMLayoutEditorCenterFocusStrongIcon;
 
         zoomResetButton.style.opacity = 1;
         zoomResetButton.style.pointerEvents = 'all';
@@ -1133,15 +1141,16 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
 
         const addViewsButton = document.createElement('div');
         addViewsButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton';
-        addViewsButton.innerHTML = '<i class="material-icons BMScriptFont" style="pointer-events: none;">+</i>';
+        addViewsButton.innerHTML = '<i class="BMScriptFont" style="font-style: normal; pointer-events: none;">+</i>';
         toolbar.appendChild(addViewsButton);
         this.addViewsButton = addViewsButton;
 
         addViewsButton.addEventListener('click', event => this.showViewsPopupWithEvent(event));
+        addViewsButton.style.display = 'none';
 
         const layoutVariablesButton = document.createElement('div');
         layoutVariablesButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton';
-        layoutVariablesButton.innerHTML = '<i class="material-icons BMScriptFont" style="pointer-events: none;">{X}</i>';
+        layoutVariablesButton.innerHTML = '<i class="BMScriptFont" style="font-style: normal; pointer-events: none;">{X}</i>';
         toolbar.appendChild(layoutVariablesButton);
         this.layoutVariablesButton = layoutVariablesButton;
 
@@ -1149,7 +1158,7 @@ BMLayoutEditor.prototype = BMExtend(Object.create(BMWindow.prototype), {
 
         const toggleSettingsButton = document.createElement('div');
         toggleSettingsButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton';
-        toggleSettingsButton.innerHTML = `<i class="material-icons" style="pointer-events: none;">${this._useSettingsView ? 'toggle_on' : '&#xE5DD;'}</i>`;
+        toggleSettingsButton.innerHTML = this._useSettingsView ? BMLayoutEditorToggleOnIcon : BMLayoutEditorLastPageIcon;
 
         toggleSettingsButton.style.opacity = 1;
         toggleSettingsButton.style.pointerEvents = 'all';

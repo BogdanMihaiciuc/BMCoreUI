@@ -9,6 +9,10 @@ import {BMMenuKind} from '../BMView/BMMenu'
 import {BMCollectionViewCell} from '../BMCollectionView/BMCollectionViewCell'
 import { _BMLayoutEditorSettingsView } from './BMLayoutEditorSettings'
 
+const BMLayoutEditorVariableCellIconAttributes = 'viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align: middle; pointer-events: none;"';
+const BMLayoutEditorVariableCellAddIcon = `<svg ${BMLayoutEditorVariableCellIconAttributes}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>`;
+const BMLayoutEditorVariableCellRemoveIcon = `<svg ${BMLayoutEditorVariableCellIconAttributes}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z"/></svg>`;
+
 // @type BMLayoutEditorVariableCell extends BMCollectionViewCell
 
 /**
@@ -44,14 +48,14 @@ export class BMLayoutEditorVariableCell extends BMCollectionViewCell {
 
         const addVariationButton = document.createElement('div');
         addVariationButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton BMLayoutEditorVariableButton BMLayoutEditorAddVariationButton';
-        addVariationButton.innerHTML = '<i class="material-icons">add_circle</i>';
+        addVariationButton.innerHTML = BMLayoutEditorVariableCellAddIcon;
         node.appendChild(addVariationButton);
         this.addVariationButton = addVariationButton;
         this._initAddVariationButton();
 
         const removeVariationButton = document.createElement('div');
         removeVariationButton.className = 'BMWindowToolbarButton BMLayoutEditorToolbarButton BMLayoutEditorVariableButton BMLayoutEditorRemoveVariationButton';
-        removeVariationButton.innerHTML = '<i class="material-icons">remove_circle</i>';
+        removeVariationButton.innerHTML = BMLayoutEditorVariableCellRemoveIcon;
         node.appendChild(removeVariationButton);
         this.removeVariationButton = removeVariationButton;
         this._initRemoveVariationButton();

@@ -923,9 +923,9 @@
 	margin-left: 8px;
 	margin-right: 8px;
 
-    line-height: 44px;
-    vertical-align: middle;
-    text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 
     cursor: default;
 

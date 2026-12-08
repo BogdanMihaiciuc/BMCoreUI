@@ -3,7 +3,7 @@ import {YES, NO, BMExtend} from '../Core/BMCoreUI'
 import {__BMVelocityAnimate} from '../Core/BMAnimationContext'
 import {BMLayoutAttribute, BMLayoutConstraintKind, BMLayoutConstraintRelation} from '../BMView/BMLayoutConstraint_v2.5'
 import {BMMenuItem} from '../BMView/BMMenu'
-import { _BMURLOfImageAtPath } from './BMLayoutEditorSettings'
+import { _BMLayoutEditorImageURLs } from './BMLayoutEditorSettings'
 import { _BMLayoutEditorCollectionSettingsPanel, BMLayoutEditorSettingsTab, _BMLayoutEditorSettingsPanel, BMLayoutEditorSettingKind, BMLayoutEditorSettingsSection, BMLayoutEditorSetting, BMLayoutEditorEnumSetting } from './BMLayoutEditorSettingsPanel'
 
 
@@ -44,7 +44,7 @@ _BMLayoutEditorConstraintSettingsPanel.prototype = BMExtend(Object.create(_BMLay
         this._referenceView = view;
 
         // Create the default tabs
-        this._attributesTab = BMLayoutEditorSettingsTab.tabWithName('Attributes', {icon: _BMURLOfImageAtPath('images/Properties.png')});
+        this._attributesTab = BMLayoutEditorSettingsTab.tabWithName('Attributes', {icon: _BMLayoutEditorImageURLs.Properties});
         this._attributesTab._settingsPanel = this;
 
         this._currentTab = this._attributesTab;
@@ -243,7 +243,7 @@ _BMLayoutEditorConstraintSettingsTab.prototype = BMExtend(Object.create(BMLayout
      * @param view <BMView>     The view whose constraints will be displayed.
      */
     initWithView(view) {
-        BMLayoutEditorSettingsTab.prototype.initWithName.call(this, 'Layout', {icon: _BMURLOfImageAtPath('images/Layout.png')});
+        BMLayoutEditorSettingsTab.prototype.initWithName.call(this, 'Layout', {icon: _BMLayoutEditorImageURLs.Layout});
 
         return this;
     },
@@ -289,10 +289,10 @@ _BMLayoutEditorConstraintSettingsTab.prototype = BMExtend(Object.create(BMLayout
         constraintViewPicker.name = 'Show';
         constraintViewPicker._settings[0] = BMLayoutEditorEnumSetting.settingWithName('Show', {kind: BMLayoutEditorSettingKind.Segment, target: this, property: '_displayMode'});
         constraintViewPicker._settings[0].options = [
-            BMMenuItem.menuItemWithName('Own Constraints', {icon: _BMURLOfImageAtPath('images/OwnConstraints.png'), userInfo: 'own'}),
-            BMMenuItem.menuItemWithName('Subview Constraints', {icon: _BMURLOfImageAtPath('images/SubviewConstraints.png'), userInfo: 'subview'}),
-            BMMenuItem.menuItemWithName('Inactive Constraints', {icon: _BMURLOfImageAtPath('images/InactiveConstraints.png'), userInfo: 'inactive'}),
-            BMMenuItem.menuItemWithName('All Constraints', {icon: _BMURLOfImageAtPath('images/AllConstraints.png'), userInfo: 'all'})
+            BMMenuItem.menuItemWithName('Own Constraints', {icon: _BMLayoutEditorImageURLs.OwnConstraints, userInfo: 'own'}),
+            BMMenuItem.menuItemWithName('Subview Constraints', {icon: _BMLayoutEditorImageURLs.SubviewConstraints, userInfo: 'subview'}),
+            BMMenuItem.menuItemWithName('Inactive Constraints', {icon: _BMLayoutEditorImageURLs.InactiveConstraints, userInfo: 'inactive'}),
+            BMMenuItem.menuItemWithName('All Constraints', {icon: _BMLayoutEditorImageURLs.AllConstraints, userInfo: 'all'})
         ];
         this._settingSections.push(constraintViewPicker);
 

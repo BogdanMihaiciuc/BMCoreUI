@@ -3,13 +3,16 @@
 import { BMExtend, BMStringByCapitalizingString, YES, NO } from "../Core/BMCoreUI";
 import { BMCollectionViewCell } from "../BMCollectionView/BMCollectionViewCell";
 import { BMLayoutAttribute } from "../BMView/BMLayoutConstraint_v2.5";
-import { _BMURLOfImageAtPath } from "./BMLayoutEditorSettings";
+import { _BMLayoutEditorImageURLs } from "./BMLayoutEditorSettings";
 import { BMView } from "../BMView/BMView_v2.5";
 import { BMLayoutSizeClass, BMLayoutOrientation } from "../BMView/BMLayoutSizeClass";
 import { BMPointMake } from "../Core/BMPoint";
 import { BMMenuKind } from "../BMView/BMMenu";
 import { BMRectMakeWithNodeFrame } from "../Core/BMRect";
 
+const BMLayoutEditorSettingCellIconAttributes = 'viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="position: absolute; inset: 0; margin: auto; pointer-events: none;"';
+const BMLayoutEditorSettingCellAddIcon = `<svg ${BMLayoutEditorSettingCellIconAttributes}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>`;
+const BMLayoutEditorSettingCellRemoveIcon = `<svg ${BMLayoutEditorSettingCellIconAttributes}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z"/></svg>`;
 
 const BMLayoutEdittorSettingCellRowSpacing = 2;
 
@@ -87,7 +90,7 @@ BMLayoutEditorSettingsTitleView.prototype = BMExtend(Object.create(BMView.protot
                     this._badge.node.className = 'BMLayoutEditorDetailsItemBadge';
                     this._badge.node.innerText = setting.sizeClass._hashString;
             }
-            this._button.node.innerHTML = '<i class="material-icons">remove_circle</i>';
+            this._button.node.innerHTML = BMLayoutEditorSettingCellRemoveIcon;
             this._button.isVisible = YES;
 
             this._badgeWidthConstraint.constant = 16;
@@ -96,7 +99,7 @@ BMLayoutEditorSettingsTitleView.prototype = BMExtend(Object.create(BMView.protot
         else {
             this._badge.node.className = '';
             if (setting.variations) {
-                this._button.node.innerHTML = '<i class="material-icons">add_circle</i>';
+                this._button.node.innerHTML = BMLayoutEditorSettingCellAddIcon;
                 this._button.isVisible = YES;
                 this._buttonWidthConstraint.constant = 24;
             }
@@ -402,36 +405,36 @@ BMLayoutEditorSettingsConstraintCell.prototype = BMExtend(Object.create(BMLayout
         icon.className = 'BMLayoutEditorDetailsConstraintIcon';
 
         if (constraint.isConstraintCollection) {
-            icon.src = _BMURLOfImageAtPath('images/OwnConstraints.png');
+            icon.src = _BMLayoutEditorImageURLs.OwnConstraints;
         }
         else {
             const attribute = constraint._sourceView == this.tab._displayedView ? '_sourceViewAttribute' : '_targetViewAttribute';
             switch (constraint[attribute]) {
                 case BMLayoutAttribute.Left:
                 case BMLayoutAttribute.Leading:
-                    icon.src = _BMURLOfImageAtPath('images/LeftConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.LeftConstraint;
                     break;
                 case BMLayoutAttribute.Right:
                 case BMLayoutAttribute.Trailing:
-                    icon.src = _BMURLOfImageAtPath('images/RightConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.RightConstraint;
                     break;
                 case BMLayoutAttribute.CenterX:
-                    icon.src = _BMURLOfImageAtPath('images/CenterXConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.CenterXConstraint;
                     break;
                 case BMLayoutAttribute.CenterY:
-                    icon.src = _BMURLOfImageAtPath('images/CenterYConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.CenterYConstraint;
                     break;
                 case BMLayoutAttribute.Top:
-                    icon.src = _BMURLOfImageAtPath('images/TopConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.TopConstraint;
                     break;
                 case BMLayoutAttribute.Bottom:
-                    icon.src = _BMURLOfImageAtPath('images/BottomConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.BottomConstraint;
                     break;
                 case BMLayoutAttribute.Width:
-                    icon.src = _BMURLOfImageAtPath('images/WidthConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.WidthConstraint;
                     break;
                 case BMLayoutAttribute.Height:
-                    icon.src = _BMURLOfImageAtPath('images/HeightConstraint.png');
+                    icon.src = _BMLayoutEditorImageURLs.HeightConstraint;
                     break;
             }
         }
@@ -491,6 +494,7 @@ BMLayoutEditorSettingsDeactivateConstraintsCell.prototype = BMExtend(Object.crea
     },
 
     prepareForReuse() {
+        BMCollectionViewCell.prototype.prepareForReuse.call(this);
         window.removeEventListener('keydown', this._keyboardModifier, YES);
         window.removeEventListener('keyup', this._keyboardModifier, YES);
     },
@@ -1082,11 +1086,13 @@ BMLayoutEditorSettingsDropdownCell.prototype = BMExtend(Object.create(BMLayoutEd
 
     // @override - BMCollectionViewCell
     prepareForReuse() {
+        BMCollectionViewCell.prototype.prepareForReuse.call(this);
         this._bound = NO;
     },
 
     // @override - BMCollectionViewCell
     prepareForDisplay() {
+        BMCollectionViewCell.prototype.prepareForDisplay.call(this);
         this._bound = YES;
     },
 
@@ -1196,11 +1202,13 @@ BMLayoutEditorSettingsInputCell.prototype = BMExtend(Object.create(BMLayoutEdito
 
     // @override - BMCollectionViewCell
     prepareForReuse() {
+        BMCollectionViewCell.prototype.prepareForReuse.call(this);
         this._bound = NO;
     },
 
     // @override - BMCollectionViewCell
     prepareForDisplay() {
+        BMCollectionViewCell.prototype.prepareForDisplay.call(this);
         this._bound = YES;
     },
 

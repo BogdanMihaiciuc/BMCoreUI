@@ -2,7 +2,6 @@
 import {YES, NO, BMExtend} from '../Core/BMCoreUI'
 import { __BMVelocityAnimate} from '../Core/BMAnimationContext'
 import { _BMLayoutEditorCollectionSettingsPanel, _BMLayoutEditorSettingsPanel } from './BMLayoutEditorSettingsPanel';
-import { _BMURLOfImageAtPath} from './BMLayoutEditorSettings'
 import { BMEqualSpacingLayoutConstraint, BMLayoutConstraintKind, BMLayoutAttribute, BMEqualAttributeLayoutConstraint } from '../BMView/BMLayoutConstraint_v2.5';
 
 // @type _BMLayoutEditorViewGroupSettingsPanel
