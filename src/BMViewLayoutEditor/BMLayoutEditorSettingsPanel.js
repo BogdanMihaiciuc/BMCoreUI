@@ -619,7 +619,7 @@ BMLayoutEditorSettingsSection.prototype = {
     set name(name) {
         this._name = name;
         if (name) {
-            this._nameSetting = BMLayoutEditorSetting.settingWithName(name, {kind: BMLayoutEditorSettingKind.Title, target: this});
+            this._nameSetting = BMLayoutEditorSetting.settingWithName(name, {kind: BMLayoutEditorSettingKind.Title, target: undefined});
             this._nameSetting._section = this;
         }
         else {
