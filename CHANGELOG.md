@@ -22,6 +22,10 @@ The `keyPressedWithEvent(_)` method can now optionally return `YES` to indicate 
 
 A new `performDragWithEvent(_, {delegate, touchIdentifier})` method can now be invoked on a view to initiate a drag session.
 
+## BMLayoutSizeClass
+
+A new `HTMLDescription` property can optionally return a rich text description of a size class when supported.
+
 ## BMLayoutEditor
 
 Resolved an import order issue that caused this class to crash when imported from a module.
