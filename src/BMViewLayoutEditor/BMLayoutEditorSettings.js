@@ -110,7 +110,7 @@ BMLayoutEditorSettingsView.prototype = BMExtend(Object.create(BMView.prototype),
      * Designated initializer. Initializes this settings view with the given DOM node.
      * @param node <DOMNode>                                                        The DOM node to be used by the settings view.
      * {
-     *  @param editor <BMLayoutEditor or BMLayoutEditorSettingsViewDelegate>        The delegate providing context to this settings view or the
+     *  @param forEditor <BMLayoutEditor or BMLayoutEditorSettingsViewDelegate>     The delegate providing context to this settings view or the
      *                                                                              layout editor managing this view. When this is not set to a layout editor
      *                                                                              the {@link viewSettingsPanelClass}, {@link viewGroupSettingsPanelClass} and
      *                                                                              {@link constraintSettingsPanelClass} properties must be set to custom classes
