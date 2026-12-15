@@ -220,11 +220,13 @@ BMLayoutSizeClass.prototype = {
 	},
 
 	/**
+	 * @protected
 	 * Used internally by CoreUI for storage and identification.
 	 */
 	_hashString: undefined, // <String>
 
 	/**
+	 * @protected
 	 * Invoked by CoreUI during creation to create the hash string associated
 	 * with this size class.
 	 */
@@ -249,6 +251,13 @@ BMLayoutSizeClass.prototype = {
 		}
 	
 		this._hashString = hashTokens.join(' ');
+	},
+
+	/**
+	 * An optional HTML representation for this size class.
+	 */
+	get HTMLDescription() { // <String, nullable>
+	    // Intentionally blank
 	},
 
 	/**

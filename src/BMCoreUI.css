@@ -1941,6 +1941,10 @@ after a submenu has just been opened */
 	margin-right: 8px;
 	top: -1px;
 	display: inline-block;
+
+	overflow: hidden;
+	whitespace: nowrap;
+	text-overflow: ellipsis;
 }
 
 .BMLayoutEditorDetailsItemBadgeIcon {

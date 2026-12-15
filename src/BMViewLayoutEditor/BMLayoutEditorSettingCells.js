@@ -66,6 +66,8 @@ BMLayoutEditorSettingsTitleView.prototype = BMExtend(Object.create(BMView.protot
     set setting(setting) {
         this._setting = setting;
 
+        this._badge.node.innerHTML = '';
+
         if (setting.sizeClass) {
             switch (setting.sizeClass) {
                 case BMLayoutSizeClass.phoneSizeClass():
@@ -86,9 +88,17 @@ BMLayoutEditorSettingsTitleView.prototype = BMExtend(Object.create(BMView.protot
                 case BMLayoutSizeClass.tabletSizeClassWithOrientation(BMLayoutOrientation.Landscape):
                     this._badge.node.className = 'BMLayoutEditorDetailsItemBadgeIcon BMLayoutEditorImageTabletLandscapeMini';
                     break;
-                default:
-                    this._badge.node.className = 'BMLayoutEditorDetailsItemBadge';
-                    this._badge.node.innerText = setting.sizeClass._hashString;
+                default: {
+                    const HTMLDescription = setting.sizeClass.HTMLDescription;
+                    if (HTMLDescription) {
+                        this._badge.node.className = '';
+                        this._badge.node.innerHTML = HTMLDescription;
+                    }
+                    else {
+                        this._badge.node.className = 'BMLayoutEditorDetailsItemBadge';
+                        this._badge.node.innerText = setting.sizeClass.toString();
+                    }
+                }
             }
             this._button.node.innerHTML = BMLayoutEditorSettingCellRemoveIcon;
             this._button.isVisible = YES;
@@ -142,6 +152,7 @@ BMLayoutEditorSettingsTitleView.prototype = BMExtend(Object.create(BMView.protot
         this._badgeWidthConstraint = badge.width.greaterThanOrEqualTo(16);
         this._badgeWidthConstraint.isActive = YES;
         badge.height.greaterThanOrEqualTo(16).isActive = YES;
+        badge.compressionResistance = 650;
 
         // Create and configure the variations button
         const button = this._button = BMView.view();
